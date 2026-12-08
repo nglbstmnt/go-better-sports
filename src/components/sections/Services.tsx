@@ -2,15 +2,16 @@
  * "What we organise" section.
  */
 
-import { services } from "@/data/site";
+import type { Service } from "@/types";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ServiceCard } from "@/components/cards/ServiceCard";
 
 /**
- * Section heading with intro, then one card per service from src/data/site.ts.
+ * Section heading with intro, then one card per service.
+ * @param services - The services to show.
  */
-export function Services() {
+export function Services({ services }: { services: Service[] }) {
   return (
     <Section id="services" labelledBy="services-title">
       <SectionHeading

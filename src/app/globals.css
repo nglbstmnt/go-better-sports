@@ -45,6 +45,7 @@
   --color-ember: #b83a12;
   --color-charity: #fbeadf;
   --color-charity-ink: #8a3a0c;
+  --color-error-on-dark: #ffb4a1;
 }
 
 @layer base {

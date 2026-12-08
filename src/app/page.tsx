@@ -3,7 +3,7 @@
  * listed here in the order they appear.
  */
 
-import { events } from "@/data/events";
+import { getContent } from "@/lib/content";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
 import { SkipLink } from "@/components/layout/SkipLink";
@@ -17,22 +17,25 @@ import { Services } from "@/components/sections/Services";
 import { TrustedBy } from "@/components/sections/TrustedBy";
 
 /**
- * Renders the skip link, header, every section inside <main>, and the footer.
+ * Loads the latest content (saved from the admin page, or the defaults) and
+ * renders the skip link, header, every section inside <main>, and the footer.
  */
-export default function HomePage() {
+export default async function HomePage() {
+  const content = await getContent();
+
   return (
     <>
       <SkipLink />
       <Header />
       <main id="main" tabIndex={-1} className="outline-none">
-        <Hero />
-        <Services />
-        <EventsSection events={events} />
-        <Giving />
-        <Media />
-        <Process />
-        <TrustedBy />
-        <Contact />
+        <Hero stats={content.stats} />
+        <Services services={content.services} />
+        <EventsSection events={content.events} />
+        <Giving donations={content.donations} />
+        <Media features={content.mediaFeatures} />
+        <Process steps={content.processSteps} />
+        <TrustedBy clients={content.clients} />
+        <Contact contact={content.contact} />
       </main>
       <Footer />
     </>

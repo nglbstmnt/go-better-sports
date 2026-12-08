@@ -77,3 +77,39 @@ export interface Donation {
   image: ImageAsset & { position?: "top" | "center" };
   link?: { href: string; label: string };
 }
+
+/** Contact details shown in the contact section. */
+export interface ContactDetails {
+  email: string;
+  phone?: string;
+  address?: string;
+}
+
+/**
+ * All content that can be edited from the admin page. The public site reads
+ * this from the database, falling back to the defaults in src/data.
+ */
+export interface SiteContent {
+  events: SportEvent[];
+  donations: Donation[];
+  stats: Stat[];
+  services: Service[];
+  processSteps: ProcessStepData[];
+  mediaFeatures: MediaFeatureData[];
+  clients: string[];
+  contact: ContactDetails;
+}
+
+/** Key of one editable part of the site content. */
+export type SectionId = keyof SiteContent;
+
+/** A message sent through the contact form. */
+export interface Enquiry {
+  id: string;
+  /** ISO date and time the enquiry arrived. */
+  receivedAt: string;
+  name: string;
+  email: string;
+  eventType: string;
+  details: string;
+}

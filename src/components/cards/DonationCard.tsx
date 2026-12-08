@@ -39,6 +39,7 @@ export function DonationCard({ context, amount, amountLabel, description, tone, 
           image.position === "top" && "object-top",
         )}
         sizes="(min-width: 1200px) 556px, 100vw"
+        unoptimized={/^https?:\/\//i.test(image.src)}
       />
       <div className="flex flex-auto flex-col gap-4 p-5 sm:p-7">
         <p className="text-xs font-bold uppercase tracking-widest text-subtle">{context}</p>

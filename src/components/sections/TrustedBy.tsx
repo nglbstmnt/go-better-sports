@@ -2,13 +2,15 @@
  * "Trusted by" strip listing client names.
  */
 
-import { clients } from "@/data/site";
 import { Container } from "@/components/ui/Container";
 
 /**
- * Shows the client names from src/data/site.ts in a white box.
+ * Shows the client names in a white box. Hidden when there are none.
+ * @param clients - Client names.
  */
-export function TrustedBy() {
+export function TrustedBy({ clients }: { clients: string[] }) {
+  if (clients.length === 0) return null;
+
   return (
     <section aria-labelledby="clients-title">
       <Container className="pb-16 md:pb-24">

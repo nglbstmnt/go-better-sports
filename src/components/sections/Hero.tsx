@@ -2,7 +2,7 @@
  * Opening section of the page.
  */
 
-import { stats } from "@/data/site";
+import type { Stat } from "@/types";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Container } from "@/components/ui/Container";
 import { Eyebrow } from "@/components/ui/Eyebrow";
@@ -11,8 +11,9 @@ import { StatCard } from "@/components/cards/StatCard";
 /**
  * Headline, introduction, the two main buttons and the stat grid.
  * The section's id "top" is where the logo link jumps to.
+ * @param stats - Figures for the stat grid.
  */
-export function Hero() {
+export function Hero({ stats }: { stats: Stat[] }) {
   return (
     <section id="top" className="bg-ink text-paper">
       <Container className="flex flex-wrap items-end gap-10 pb-16 pt-12 md:gap-12 md:pb-24 md:pt-[72px]">

@@ -2,15 +2,19 @@
  * "Giving back" section.
  */
 
-import { donations } from "@/data/site";
+import type { Donation } from "@/types";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { DonationCard } from "@/components/cards/DonationCard";
 
 /**
- * Section heading with intro, then one card per donation from src/data/site.ts.
+ * Section heading with intro, then one card per donation. Hidden when there
+ * are no donations.
+ * @param donations - The donations to show.
  */
-export function Giving() {
+export function Giving({ donations }: { donations: Donation[] }) {
+  if (donations.length === 0) return null;
+
   return (
     <Section id="giving" tone="cream" labelledBy="giving-title">
       <SectionHeading

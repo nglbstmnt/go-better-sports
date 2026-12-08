@@ -2,7 +2,7 @@
  * Event media section: the Spartan Philippines official media team.
  */
 
-import { mediaFeatures } from "@/data/site";
+import type { MediaFeatureData } from "@/types";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { Section } from "@/components/ui/Section";
 import { displayHeading } from "@/components/ui/SectionHeading";
@@ -12,8 +12,9 @@ import { cn } from "@/lib/cn";
 /**
  * Heading and description on the left, list of media services on the right.
  * The two columns stack on smaller screens.
+ * @param features - The media services to list.
  */
-export function Media() {
+export function Media({ features }: { features: MediaFeatureData[] }) {
   return (
     <Section
       id="media"
@@ -33,7 +34,7 @@ export function Media() {
         </p>
       </div>
       <ul className="flex flex-[1_1_300px] flex-col gap-3">
-        {mediaFeatures.map((feature) => (
+        {features.map((feature) => (
           <MediaFeature key={feature.label} {...feature} />
         ))}
       </ul>

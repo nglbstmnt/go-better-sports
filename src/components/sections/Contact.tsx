@@ -2,15 +2,16 @@
  * Contact section at the bottom of the page.
  */
 
-import { contact } from "@/data/site";
+import type { ContactDetails } from "@/types";
 import { Section } from "@/components/ui/Section";
 import { ContactForm } from "./ContactForm";
 
 /**
  * Heading, short invitation and contact details on the left, enquiry form on
  * the right. The two columns stack on smaller screens.
+ * @param contact - Email, phone and address to show.
  */
-export function Contact() {
+export function Contact({ contact }: { contact: ContactDetails }) {
   return (
     <Section id="contact" tone="accent" labelledBy="contact-title" className="flex flex-wrap gap-10 md:gap-14">
       <div className="min-w-0 flex-[1_1_380px]">
@@ -28,8 +29,8 @@ export function Contact() {
           <a href={`mailto:${contact.email}`} className="text-ink underline underline-offset-[3px]">
             {contact.email}
           </a>
-          <span>{contact.phone}</span>
-          <span>{contact.address}</span>
+          {contact.phone && <span>{contact.phone}</span>}
+          {contact.address && <span className="whitespace-pre-line">{contact.address}</span>}
         </address>
       </div>
       <ContactForm />

@@ -56,6 +56,7 @@ export function EventsSection({ events }: { events: SportEvent[] }) {
         {status}
       </p>
 
+      {visible.length === 0 && <p className="text-muted">No events to show yet.</p>}
       <div className="flex flex-col gap-6">
         {featured.map((event) => (
           <FeaturedEventCard key={event.id} event={event} />

@@ -5,6 +5,7 @@
  */
 
 import type {
+  ContactDetails,
   Donation,
   MediaFeatureData,
   NavItem,
@@ -116,7 +117,7 @@ export const donations: Donation[] = [
   },
 ];
 
-export const contact = {
+export const contact: ContactDetails = {
   email: "gobettersports@gmail.com",
   phone: "[PHONE NUMBER]",
   address: "[OFFICE ADDRESS]",
