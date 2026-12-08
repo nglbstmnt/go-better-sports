@@ -13,7 +13,7 @@ import { ValidationError, cleanSection } from "@/lib/admin-validate";
 import { checkPassword, createSession, destroySession, isValidLink, requireAdmin } from "@/lib/auth";
 import { saveSection } from "@/lib/content";
 import { deleteEnquiry } from "@/lib/enquiries";
-import type { LoginState, SaveState } from "@/lib/form-states";
+import type { DeleteResult, LoginState, SaveState } from "@/lib/form-states";
 
 /** Waits a moment, to slow down repeated password guesses. */
 function pause(ms: number) {
@@ -85,13 +85,21 @@ export async function saveSectionAction(
 }
 
 /**
- * Deletes one enquiry from the inbox.
+ * Deletes one enquiry from the inbox. Called from the inbox after the admin
+ * confirms. Refreshing the admin route updates the tab's enquiry count
+ * without reloading the page.
  * @param secret - The secret from the admin link (bound by the page).
- * @param formData - The delete form, with the enquiry's `id`.
+ * @param id - The enquiry's id.
+ * @returns Whether it worked, with a message if it didn't.
  */
-export async function deleteEnquiryAction(secret: string, formData: FormData): Promise<void> {
-  await requireAdmin();
-  const id = String(formData.get("id") ?? "");
-  if (id) await deleteEnquiry(id);
-  revalidatePath(`/admin/${secret}`);
+export async function deleteEnquiryAction(secret: string, id: string): Promise<DeleteResult> {
+  try {
+    await requireAdmin();
+    if (typeof id !== "string" || !id) return { ok: false, error: "No enquiry was selected." };
+    await deleteEnquiry(id);
+    revalidatePath(`/admin/${secret}`);
+    return { ok: true };
+  } catch (error) {
+    return { ok: false, error: error instanceof Error ? error.message : "The enquiry couldn't be deleted." };
+  }
 }

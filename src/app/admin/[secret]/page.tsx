@@ -125,13 +125,29 @@ export default async function AdminPage({ params, searchParams }: AdminPageProps
           <section aria-labelledby="section-title">
             <h1 id="section-title" className="font-display text-3xl font-black uppercase">Enquiries</h1>
             <p className="mb-6 mt-2 max-w-2xl text-muted">Messages sent through the contact form, newest first.</p>
-            <EnquiriesInbox enquiries={enquiries} deleteAction={deleteEnquiryAction.bind(null, secret)} />
+            <EnquiriesInbox
+              enquiries={enquiries.map((enquiry) => ({ ...enquiry, receivedLabel: formatTime(enquiry.receivedAt) }))}
+              deleteAction={deleteEnquiryAction.bind(null, secret)}
+            />
           </section>
         )}
       </Container>
       </main>
     </div>
   );
+}
+
+/**
+ * Formats a stored ISO time for display in Philippine time. Done on the
+ * server so the text matches exactly when the inbox loads in the browser.
+ * @param iso - Time the enquiry arrived.
+ */
+function formatTime(iso: string): string {
+  return new Intl.DateTimeFormat("en-PH", {
+    dateStyle: "medium",
+    timeStyle: "short",
+    timeZone: "Asia/Manila",
+  }).format(new Date(iso));
 }
 
 /**

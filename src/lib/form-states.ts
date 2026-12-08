@@ -24,3 +24,9 @@ export interface EnquiryState {
   message?: string;
   fieldErrors?: Partial<Record<"name" | "email" | "details", string>>;
 }
+
+/** Result of deleting an enquiry from the admin inbox. */
+export interface DeleteResult {
+  ok: boolean;
+  error?: string;
+}
