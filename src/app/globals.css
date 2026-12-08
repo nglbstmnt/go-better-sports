@@ -1,0 +1,105 @@
+/*
+ * Global styles: the Tailwind import, design tokens (@theme), base element
+ * styles, the keyboard focus ring and the scroll-reveal animation.
+ */
+
+@import "tailwindcss";
+
+/* Design tokens. Change --color-accent to re-theme the whole site. */
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+
+  --color-accent: #c6f432;
+
+  --color-ink: #0e1a14;
+  --color-ink-raised: #13231a;
+  --color-ink-line: #2a3a30;
+  --color-on-dark: #d5dbd3;
+  --color-on-dark-muted: #c2cbc0;
+  --color-on-dark-subtle: #aeb8ac;
+
+  --color-paper: #f3f4ef;
+  --color-mist: #e7eae2;
+  --color-cream: #f6f0e6;
+  --color-cream-line: #e2d8c8;
+
+  --color-muted: #4a5a50;
+  --color-subtle: #5b6b60;
+  --color-meta: #3a4a40;
+  --color-line: #dce0d8;
+  --color-line-strong: #d3d8ce;
+  --color-line-soft: #eef0ea;
+  --color-pill: #eef0ea;
+
+  --color-field-line: #7a8a7e;
+  --color-placeholder: #a3aea4;
+
+  --color-rust: #a3460f;
+  --color-teal: #1e6e62;
+  --color-grape: #4b2a7b;
+  --color-grape-soft: #f1ecf8;
+  --color-grape-line: #dcd0ec;
+  --color-grape-ink: #2e1a4d;
+  --color-forest: #1f4d3a;
+  --color-ember: #b83a12;
+  --color-charity: #fbeadf;
+  --color-charity-ink: #8a3a0c;
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
+
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+
+  /* Visible on dark and light sections alike (WCAG 2.4.7). */
+  :where(a, button, input, select, textarea):focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px #ffffff;
+  }
+
+  ::placeholder {
+    color: var(--color-placeholder);
+    opacity: 1;
+  }
+}
+
+/* Scroll-reveal: elements with .reveal rise in as they enter the viewport.
+   Skipped for reduced-motion users and in browsers without scroll timelines,
+   so content is never left hidden. */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(56px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+    .reveal:nth-child(3n + 2) {
+      animation-range: entry 10% entry 65%;
+    }
+    .reveal:nth-child(3n) {
+      animation-range: entry 20% entry 75%;
+    }
+  }
+}
