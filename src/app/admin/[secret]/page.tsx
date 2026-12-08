@@ -87,7 +87,7 @@ export default async function AdminPage({ params, searchParams }: AdminPageProps
           <p role="note" className={cn("mb-6 rounded-xl border p-4 text-sm font-semibold", storage.canSave ? "border-line bg-white text-muted" : "border-ember bg-charity text-charity-ink")}>
             {storage.canSave
               ? "Development mode: changes are saved to .data/store.json on this computer, not to the live site."
-              : "No database is connected, so changes can't be saved. In Vercel, open this project's Storage tab, add an Upstash Redis database, then redeploy."}
+              : "No database is connected, so changes can't be saved. In Vercel, open this project's Storage tab, add a Redis database (Redis or Upstash for Redis), then redeploy."}
           </p>
         )}
 

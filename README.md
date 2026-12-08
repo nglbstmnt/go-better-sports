@@ -74,7 +74,7 @@ A hidden admin page lets you edit the site's content and read enquiries without 
    ```
 2. **Locally:** copy `.env.example` to `.env.local` and fill in `ADMIN_LINK_SECRET` and `ADMIN_PASSWORD`. Without a database, changes and enquiries are saved to `.data/store.json`, which git ignores.
 3. **On Vercel:**
-   - Open the project's **Storage** tab, add an **Upstash Redis** database from the Marketplace (the free plan is plenty) and connect it to the project. This adds the database variables for you.
+   - Open the project's **Storage** tab, add a **Redis** or **Upstash for Redis** database from the Marketplace (the free plan is plenty) and connect it to the project. This adds the database variables for you (`REDIS_URL`, or `KV_REST_API_URL` and `KV_REST_API_TOKEN`). Either works.
    - Under **Settings › Environment Variables**, add `ADMIN_LINK_SECRET`, `ADMIN_PASSWORD` and, optionally, `ADMIN_SESSION_SECRET`.
    - Redeploy.
 
@@ -90,7 +90,8 @@ Until something is saved from the admin page, the site shows the defaults in `sr
 - `src/lib/auth.ts`: link and password checks, plus the signed session cookie.
 - `src/lib/admin-schema.ts`: describes every editable section. It drives both the forms and the checks. **Add a field here** to make it editable.
 - `src/lib/admin-validate.ts`: cleans and checks submitted content on the server.
-- `src/lib/store.ts`, `content.ts`, `enquiries.ts`: database access (Upstash Redis on Vercel, a local file in development).
+- `src/lib/store.ts`, `content.ts`, `enquiries.ts`: database access. Uses Redis on Vercel (via `REDIS_URL` or Upstash's REST API) and a local file in development.
+- `src/lib/redis-client.ts`: a small built-in Redis client (no extra package), used with `REDIS_URL`.
 - `src/components/admin/`: the editor, sign-in form and enquiries inbox.
 
 ## Accessibility
